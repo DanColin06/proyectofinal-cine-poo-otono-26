@@ -49,7 +49,8 @@ proyectofinal-cine-poo-otono-26/
 │   ├── levantar-mysql.sh         ← macOS / Linux
 │   └── levantar-mysql.bat        ← Windows
 ├── docs/
-│   └── diagrama-clases.md        ← UML actualizado (Mermaid)
+│   ├── diagrama-clases.png       ← UML actualizado (imagen)
+│   └── diagrama-clases.md        ← UML en Mermaid y equivalencias español → inglés
 └── src/main/
     ├── java/com/cinemex/
     │   ├── Main.java             ← extiende Application
@@ -82,7 +83,8 @@ El JSON de la API nunca llega a las vistas: los clientes de `api` lo convierten 
 - Maven (`mvn -v`)
 - Docker Desktop
 - DBeaver, para revisar la base de datos
-- La API de películas del grupo corriendo, o su URL publicada
+- Azure Functions Core Tools, para encender la API de películas del grupo
+- Gluon Scene Builder (opcional), para editar las pantallas `.fxml`
 
 ### 2. Levantar MySQL en Docker
 ```bash
@@ -104,18 +106,29 @@ Si cambias los scripts y quieres empezar de cero, borra el volumen con `docker c
 4. En **Driver properties** pon `allowPublicKeyRetrieval = true` y `useSSL = false`.
 5. **Test Connection** → **Finish**. Deberías ver las tablas `users`, `accounts`, `movies`, `showtimes`, `tickets`, etc.
 
-### 4. Configurar credenciales
+### 4. Encender la API de películas del grupo
+La API del grupo ([choni1985/cinemecz](https://github.com/choni1985/cinemecz)) es una Azure Function que consulta TMDB. Requiere [Azure Functions Core Tools](https://learn.microsoft.com/azure/azure-functions/functions-run-local) (`func --version`).
+```bash
+cd cinemecz/cinemex
+mvn clean package -U
+cd target/azure-functions/tmdb-app
+func host start
+```
+Deja esa terminal abierta y comprueba en el navegador `http://localhost:7071/api/peliculas/populares`.
+Si la API no está encendida, la app usa TMDB directo como respaldo (ver "Integración con la API de películas").
+
+### 5. Configurar credenciales
 ```bash
 cp config.example.properties config.properties
 ```
 Llena `config.properties`:
 - `db.user` y `db.password`: los mismos de tu `.env`.
 - `api.url`: la URL de la API del grupo, por ejemplo `http://localhost:7071/api/peliculas`.
-- `tmdb.token` (token de lectura) o `tmdb.apikey`: tu llave personal de TMDB, para la búsqueda y los géneros.
+- `tmdb.token` (token de lectura) o `tmdb.apikey`: tu llave personal de TMDB, para la búsqueda, los géneros y el respaldo.
 
 `config.properties` y `.env` están en el `.gitignore`: **no se suben a GitHub**.
 
-### 5. Ejecutar
+### 6. Ejecutar
 ```bash
 mvn clean javafx:run
 ```
@@ -186,20 +199,40 @@ Restricciones que aplican las reglas de negocio de la Entrega 1:
 
 ## Cambios respecto al diseño
 
-El código respeta las clases, los atributos y los métodos del diagrama de la Entrega 1. Los nombres se tradujeron al inglés (la tabla de equivalencias está en [`docs/diagrama-clases.md`](docs/diagrama-clases.md)). Estos son los cambios y por qué se hicieron:
+El código respeta las clases, atributos y métodos del diagrama de clases de la Entrega 1. El diagrama actualizado está en [`docs/diagrama-clases.png`](docs/diagrama-clases.png) (en verde lo que cambió) y en [`docs/diagrama-clases.md`](docs/diagrama-clases.md), que trae la tabla de equivalencias español → inglés.
 
-1. **Nombres en inglés.** Español → inglés: Pelicula → `Movie`, Funcion → `Showtime`, Sala → `Room`, Boleto → `Ticket`, etc. Es la convención de la industria y del código de ejemplo de la clase.
-2. **`Ticket` es abstracta y tiene tres hijas: `AdultTicket`, `ChildTicket` y `SeniorTicket`.** En el análisis de Cinemex se vieron los boletos Adulto, Menor y Mayor de 60. Cada hija sobrescribe `getBasePrice()` con `@Override`, y `Purchase.calculateTotal()` suma los boletos sin saber su tipo. Así el sistema aplica **herencia, abstracción y polimorfismo**. Se conservan los atributos `type`, `price` y `seat`.
-3. **`Movie` tiene atributos nuevos: `tmdbId`, `posterUrl`, `releaseDate`, `voteAverage` y `genres`.** La Entrega 2 obtiene el catálogo de la API, y hay que guardar el `tmdb_id` para no duplicar películas y mostrar el póster.
-4. **Clase nueva `Genre` y tabla `genres`.** El requisito pide un catálogo de géneros en la base de datos y un filtro por género.
-5. **`Billboard` guarda `page` y `totalPages`.** La API devuelve resultados paginados.
-6. **`User` tiene un `Role` (`CUSTOMER` o `ADMIN`).** La aplicación necesita un administrador que importe películas y programe funciones.
-7. **`Account` guarda un `salt`, y `updateCredentials()` recibe la nueva contraseña.** Es necesario para guardar la contraseña como hash seguro (RNF03).
-8. **`Payment.simulatePayment()` tiene una versión sobrecargada que recibe el dato de pago.** Así se valida el número de tarjeta, el correo de PayPal o la MovieCard sin guardarlos. Es un ejemplo de **sobrecarga**.
-9. **`Showtime` y `Room` guardan sus relaciones como atributos:** `movie`, `room`, `seats` y la lista de asientos ocupados. En el diagrama de la Entrega 1 estaban solo como líneas de asociación.
-10. **Clases de soporte de la arquitectura MVC:** repositorios (`*Repository`, `DBConnection`), clientes de API (`CinemexApiClient`, `TmdbClient`), `PurchaseService` (sigue el diagrama de secuencia de la Entrega 1) y `CatalogService`. No son entidades del dominio; separan responsabilidades (principio SRP).
+![Diagrama de clases actualizado](docs/diagrama-clases.png)
 
----
+### Cambios en las clases del diseño
+| # | Clase (Entrega 1 → código) | Qué cambió | Por qué |
+|---|---|---|---|
+| 1 | Todas | Nombres en inglés (Pelicula → `Movie`, Funcion → `Showtime`, Sala → `Room`, Boleto → `Ticket`, Compra → `Purchase`, Pago → `Payment`, Usuario → `User`, Cuenta → `Account`, Cine → `Cinema`, Asiento → `Seat`, Cartelera → `Billboard`, ServicioAutenticacion → `AuthenticationService`). Las tablas de MySQL usan los mismos nombres. | Convención de la industria y del código de ejemplo de la clase. |
+| 2 | Boleto → `Ticket` | Ahora es **abstracta** con tres hijas: `AdultTicket`, `ChildTicket`, `SeniorTicket`. Cada una sobrescribe `getBasePrice()` (`@Override`); se agregó `getDisplayName()`. Se conservan `idTicket`, `type`, `price`, `seat`. | Los tres tipos de boleto del análisis de Cinemex. Aplica **herencia, abstracción y polimorfismo**: `Purchase.calculateTotal()` suma una `List<Ticket>` sin saber el tipo de cada boleto. |
+| 3 | Pelicula → `Movie` | Nuevos atributos: `tmdbId`, `posterUrl`, `releaseDate`, `voteAverage`, `genres`. | El catálogo viene de la API: el `tmdb_id` evita duplicar películas y el póster se muestra en la interfaz. |
+| 4 | — → `Genre` (nueva) | Clase y tabla `genres` (más `movie_genres`). | Requisito: catálogo de géneros en la BD y filtro por género. |
+| 5 | Cartelera → `Billboard` | Atributos `page` y `totalPages`; métodos de apoyo `hasNextPage()` / `hasPreviousPage()`. | La API responde paginado y la app debe permitir ver la siguiente página. |
+| 6 | Usuario → `User` | Atributo `role` con el enum nuevo `Role` (`CUSTOMER`, `ADMIN`). | La aplicación necesita un administrador que importe películas y programe funciones. |
+| 7 | Cuenta → `Account` | Atributos `idAccount` y `salt`; `updateCredentials()` recibe la nueva contraseña. | Para guardar la contraseña como hash SHA-256 con salt (RNF03) y poder identificar la cuenta en la BD. |
+| 8 | Pago → `Payment` | Sobrecarga `simulatePayment(method, amount, data)`. | Valida el número de tarjeta, el correo de PayPal o la MovieCard sin guardarlos. Ejemplo de **sobrecarga**. |
+| 9 | Funcion → `Showtime`, Sala → `Room`, Cine → `Cinema` | Las asociaciones del diagrama ahora son atributos: `Showtime.movie`, `Showtime.room`, `Showtime.occupiedSeatIds`, `Room.cinema`, `Room.seats`, `Cinema.rooms`. | En el diagrama eran solo líneas; en código se necesitan para consultar asientos y salas (RN05). |
+| 10 | ServicioAutenticacion → `AuthenticationService` | Método nuevo `changePassword(current, new)`. | El usuario puede cambiar su contraseña desde "Mi cuenta". |
+| 11 | Varias | Métodos de apoyo sin lógica de negocio: getters/setters, `getLabel()`, `getFullName()`, `isAdmin()`, `isValid()`, `getSeatsText()` y getters para las columnas de las tablas. | Los usa la interfaz (TableView) y no cambian el diseño. |
+
+### Clases de soporte (arquitectura MVC)
+No son entidades del dominio; separan responsabilidades (principio SRP visto en clase):
+
+| Paquete | Clases | Responsabilidad |
+|---|---|---|
+| `controllers` | `LoginController`, `RegisterController`, `BillboardController`, `MovieDetailController`, `PurchaseController`, `AccountController`, `AdminController`, `AboutController` | Un controlador por pantalla FXML. |
+| `service` | `PurchaseService` | Sigue el diagrama de secuencia de compra de la Entrega 1: verificar sesión → revalidar asientos → total → pago → confirmar. |
+| `service` | `CatalogService` | Decide de dónde vienen las películas (API del grupo, TMDB o MySQL). |
+| `repository` | `DBConnection`, `UserRepository`, `MovieRepository`, `GenreRepository`, `CinemaRepository`, `ShowtimeRepository`, `PurchaseRepository` | CRUD con JDBC y `PreparedStatement`. |
+| `api` | `CinemexApiClient`, `TmdbClient`, `HttpHelper`, `ApiException` | Peticiones HTTP y conversión de JSON a objetos del modelo. |
+| `util` | `AppConfig`, `PasswordUtils`, `Navigator`, `Alerts`, `BackgroundTask` | Configuración, hash de contraseñas, cambio de pantallas, mensajes y tareas en segundo plano. |
+
+### Cambios de arquitectura
+- **Fuente del catálogo:** las secciones Populares, En cartelera, Próximamente y el detalle se piden a la **API del grupo**. Como esa API no tiene búsqueda ni géneros, esos dos endpoints se piden **directo a TMDB** con la llave personal. Si la API del grupo no responde, la app usa TMDB directo como respaldo, como permite el documento de requisitos.
+- **Diseño de la interfaz:** ícono original (`images/app-icon.png`) en lugar del logotipo de Cinemex, que es marca registrada.
 
 ## Atribución
 
