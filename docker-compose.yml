@@ -1,0 +1,27 @@
+# =====================================================================
+#  Levanta MySQL 8 en Docker para el proyecto Cinemex.
+#  Uso:   docker compose up -d
+#  La primera vez ejecuta database/schema.sql y database/data.sql.
+#  Las contraseñas se leen del archivo .env (no se sube a GitHub).
+# =====================================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: cinemex-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: cinemex
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      TZ: America/Mexico_City
+    ports:
+      # HOST(tu compu):CONTENEDOR  -> en tu compu se usa el puerto 3308
+      - "3308:3306"
+    volumes:
+      - cinemex_mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+
+volumes:
+  cinemex_mysql_data:
