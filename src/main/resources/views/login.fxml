@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox prefHeight="760.0" prefWidth="1180.0" styleClass="login-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinemex.controllers.LoginController">
+   <children>
+      <!-- Lado izquierdo: marca -->
+      <VBox alignment="CENTER" prefWidth="520.0" spacing="14.0" styleClass="brand-panel" HBox.hgrow="ALWAYS">
+         <children>
+            <ImageView fitHeight="110.0" fitWidth="110.0" preserveRatio="true">
+               <image>
+                  <Image url="@../images/app-icon.png" />
+               </image>
+            </ImageView>
+            <Label styleClass="brand-logo" text="cinemex" />
+            <Label styleClass="brand-subtitle" text="Tu cine favorito, a un clic" />
+            <Label styleClass="brand-note" text="Proyecto final de Programación Orientada a Objetos" wrapText="true" />
+         </children>
+      </VBox>
+      <!-- Lado derecho: formulario -->
+      <VBox alignment="CENTER" prefWidth="560.0" spacing="14.0" styleClass="form-panel">
+         <children>
+            <Label styleClass="form-title" text="Inicia sesión" />
+            <Label styleClass="muted" text="¡Qué gusto verte! Ingresa con tu cuenta de Cinemex Loop" wrapText="true" />
+            <TextField fx:id="tfEmail" maxWidth="320.0" promptText="Correo electrónico" />
+            <PasswordField fx:id="pfPassword" maxWidth="320.0" promptText="Contraseña" />
+            <Button fx:id="btnLogin" defaultButton="true" maxWidth="320.0" prefHeight="40.0" onAction="#handleLogin" styleClass="primary-button" text="Ingresar" />
+            <Label fx:id="lblMessage" maxWidth="320.0" styleClass="error-text" wrapText="true" />
+            <Hyperlink onAction="#handleGoToRegister" text="¿No tienes cuenta? Regístrate" />
+            <Hyperlink onAction="#handleGuest" text="Ver la cartelera sin iniciar sesión" />
+         </children>
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
+      </VBox>
+   </children>
+</HBox>

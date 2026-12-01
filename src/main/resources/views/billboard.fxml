@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="760.0" prefWidth="1180.0" styleClass="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinemex.controllers.BillboardController">
+   <top>
+      <VBox>
+         <children>
+            <!-- Menú superior -->
+            <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="top-bar">
+               <children>
+                  <ImageView fitHeight="32.0" fitWidth="32.0" preserveRatio="true"><image><Image url="@../images/app-icon.png" /></image></ImageView>
+                  <Label styleClass="top-logo" text="cinemex" />
+                  <Label styleClass="top-title" text="Cartelera" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Label fx:id="lblUser" styleClass="top-user" />
+                  <Button fx:id="btnAdmin" onAction="#handleAdmin" styleClass="nav-button" text="Administración" />
+                  <Button fx:id="btnAccount" onAction="#handleAccount" styleClass="nav-button" text="Mi cuenta" />
+                  <Button onAction="#handleAbout" styleClass="nav-button" text="Acerca de" />
+                  <Button fx:id="btnSession" onAction="#handleSession" styleClass="nav-button" text="Cerrar sesión" />
+               </children>
+            </HBox>
+            <!-- Filtros -->
+            <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="filter-bar">
+               <children>
+                  <Label minWidth="-Infinity" text="Sección:" />
+                  <ComboBox fx:id="cbSection" prefWidth="170.0" />
+                  <Label minWidth="-Infinity" text="Género:" />
+                  <ComboBox fx:id="cbGenre" onAction="#handleGenreFilter" prefWidth="150.0" promptText="Todos" />
+                  <TextField fx:id="tfSearch" minWidth="140.0" prefWidth="240.0" promptText="Buscar película por título" HBox.hgrow="ALWAYS" />
+                  <Button defaultButton="true" minWidth="-Infinity" onAction="#handleSearch" styleClass="primary-button" text="Buscar" />
+                  <Button minWidth="-Infinity" onAction="#handleClearFilters" text="Limpiar filtros" />
+                  <ProgressIndicator fx:id="progress" prefHeight="26.0" prefWidth="26.0" visible="false" />
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="16.0" right="16.0" top="10.0" />
+               </padding>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <ScrollPane fitToWidth="true" styleClass="movies-scroll">
+         <content>
+            <FlowPane fx:id="flowMovies" hgap="18.0" vgap="18.0">
+               <padding>
+                  <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+               </padding>
+            </FlowPane>
+         </content>
+      </ScrollPane>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER" spacing="16.0" styleClass="bottom-bar">
+         <children>
+            <Label fx:id="lblStatus" styleClass="muted" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnPrevious" onAction="#handlePrevious" text="◀ Anterior" />
+            <Label fx:id="lblPage" text="Página 1" />
+            <Button fx:id="btnNext" onAction="#handleNext" text="Siguiente ▶" />
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="16.0" right="16.0" top="10.0" />
+         </padding>
+      </HBox>
+   </bottom>
+</BorderPane>

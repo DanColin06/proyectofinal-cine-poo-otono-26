@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="760.0" prefWidth="1180.0" styleClass="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinemex.controllers.AboutController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="top-bar">
+         <children>
+            <Button onAction="#handleBack" styleClass="nav-button" text="← Cartelera" />
+            <ImageView fitHeight="32.0" fitWidth="32.0" preserveRatio="true"><image><Image url="@../images/app-icon.png" /></image></ImageView>
+            <Label styleClass="top-logo" text="cinemex" />
+            <Label styleClass="top-title" text="Acerca de" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox alignment="TOP_CENTER" maxWidth="760.0" spacing="14.0" styleClass="card">
+         <children>
+            <Label styleClass="detail-title" text="Cinemex POO" />
+            <Label text="Proyecto final de Programación Orientada a Objetos · Universidad Iberoamericana" wrapText="true" />
+            <Label text="Alumna: Daniela Yazeth Colin Azucena · Profesor: Emmanuel López" wrapText="true" />
+            <Label styleClass="muted" text="Aplicación académica inspirada en Cinemex. No está afiliada a Cinemex. Los pagos son simulados." wrapText="true" />
+            <Label styleClass="section-title" text="Datos de películas" />
+            <ImageView fx:id="ivTmdbLogo" fitHeight="80.0" fitWidth="260.0" pickOnBounds="true" preserveRatio="true" />
+            <Label fx:id="lblLogoMissing" styleClass="error-text" text="(Falta el archivo images/tmdb-logo.png con el logotipo oficial de TMDB)" wrapText="true" />
+            <Label styleClass="strong" text="This product uses the TMDB API but is not endorsed or certified by TMDB." wrapText="true" />
+            <Label styleClass="muted" text="Catálogo obtenido de The Movie Database (TMDB) a través de la API de películas del grupo." wrapText="true" />
+         </children>
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
+         <BorderPane.margin>
+            <Insets top="30.0" />
+         </BorderPane.margin>
+      </VBox>
+   </center>
+</BorderPane>

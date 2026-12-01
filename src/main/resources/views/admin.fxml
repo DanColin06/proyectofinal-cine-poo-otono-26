@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="760.0" prefWidth="1180.0" styleClass="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinemex.controllers.AdminController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="top-bar">
+         <children>
+            <Button onAction="#handleBack" styleClass="nav-button" text="← Cartelera" />
+            <ImageView fitHeight="32.0" fitWidth="32.0" preserveRatio="true"><image><Image url="@../images/app-icon.png" /></image></ImageView>
+            <Label styleClass="top-logo" text="cinemex" />
+            <Label styleClass="top-title" text="Panel de administración" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+            <!-- ===================== PELÍCULAS ===================== -->
+            <Tab text="Películas">
+               <content>
+                  <HBox spacing="16.0">
+                     <children>
+                        <TableView fx:id="tvMovies" HBox.hgrow="ALWAYS">
+                          <columns>
+                            <TableColumn fx:id="colMovieId" prefWidth="50.0" text="Id" />
+                            <TableColumn fx:id="colMovieTmdb" prefWidth="80.0" text="TMDB" />
+                            <TableColumn fx:id="colMovieTitle" prefWidth="280.0" text="Título" />
+                            <TableColumn fx:id="colMovieRating" prefWidth="90.0" text="Clasificación" />
+                            <TableColumn fx:id="colMovieDuration" prefWidth="80.0" text="Minutos" />
+                          </columns>
+                        </TableView>
+                        <VBox prefWidth="360.0" spacing="8.0" styleClass="card">
+                           <children>
+                              <Label styleClass="section-title" text="Importar desde la API" />
+                              <Label styleClass="muted" text="Escribe el id de TMDB o usa el botón Importar en la ficha de la película." wrapText="true" />
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <TextField fx:id="tfImportTmdbId" promptText="Id de TMDB" HBox.hgrow="ALWAYS" />
+                                    <Button onAction="#handleImportMovie" styleClass="primary-button" text="Importar" />
+                                 </children>
+                              </HBox>
+                              <Button maxWidth="1.7976931348623157E308" onAction="#handleSyncGenres" text="Sincronizar géneros con TMDB" />
+                              <Label styleClass="section-title" text="Editar película seleccionada" />
+                              <Label text="Título" />
+                              <TextField fx:id="tfMovieTitle" />
+                              <Label text="Clasificación (A, B, B15, C...)" />
+                              <TextField fx:id="tfMovieRating" />
+                              <Label text="Duración (minutos)" />
+                              <TextField fx:id="tfMovieDuration" />
+                              <Label text="Sinopsis" />
+                              <TextArea fx:id="taMovieSynopsis" prefHeight="90.0" wrapText="true" />
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <Button onAction="#handleUpdateMovie" styleClass="primary-button" text="Actualizar" />
+                                    <Button onAction="#handleDeleteMovie" styleClass="danger-button" text="Eliminar" />
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                     </padding>
+                  </HBox>
+               </content>
+            </Tab>
+            <!-- ===================== FUNCIONES ===================== -->
+            <Tab text="Funciones">
+               <content>
+                  <HBox spacing="16.0">
+                     <children>
+                        <TableView fx:id="tvShowtimes" HBox.hgrow="ALWAYS">
+                          <columns>
+                            <TableColumn fx:id="colShowId" prefWidth="45.0" text="Id" />
+                            <TableColumn fx:id="colShowMovie" prefWidth="180.0" text="Película" />
+                            <TableColumn fx:id="colShowCinema" prefWidth="150.0" text="Cine" />
+                            <TableColumn fx:id="colShowRoom" prefWidth="60.0" text="Sala" />
+                            <TableColumn fx:id="colShowDate" prefWidth="95.0" text="Fecha" />
+                            <TableColumn fx:id="colShowTime" prefWidth="60.0" text="Hora" />
+                            <TableColumn fx:id="colShowLanguage" prefWidth="90.0" text="Idioma" />
+                            <TableColumn fx:id="colShowFormat" prefWidth="60.0" text="Formato" />
+                          </columns>
+                        </TableView>
+                        <VBox prefWidth="340.0" spacing="8.0" styleClass="card">
+                           <children>
+                              <Label styleClass="section-title" text="Datos de la función" />
+                              <GridPane hgap="8.0" vgap="8.0">
+                                 <children>
+                                    <Label text="Película" />
+                                    <ComboBox fx:id="cbShowMovie" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" />
+                                    <Label text="Cine" GridPane.rowIndex="1" />
+                                    <ComboBox fx:id="cbShowCinema" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                    <Label text="Sala" GridPane.rowIndex="2" />
+                                    <ComboBox fx:id="cbShowRoom" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                    <Label text="Fecha" GridPane.rowIndex="3" />
+                                    <DatePicker fx:id="dpShowDate" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                    <Label text="Hora" GridPane.rowIndex="4" />
+                                    <TextField fx:id="tfShowTime" promptText="18:30" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    <Label text="Idioma" GridPane.rowIndex="5" />
+                                    <ComboBox fx:id="cbShowLanguage" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                                    <Label text="Formato" GridPane.rowIndex="6" />
+                                    <ComboBox fx:id="cbShowFormat" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                                 </children>
+                              </GridPane>
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <Button onAction="#handleInsertShowtime" styleClass="primary-button" text="Insertar" />
+                                    <Button onAction="#handleUpdateShowtime" text="Actualizar" />
+                                    <Button onAction="#handleDeleteShowtime" styleClass="danger-button" text="Eliminar" />
+                                    <Button onAction="#handleClearShowtime" text="Limpiar" />
+                                 </children>
+                              </HBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                     </padding>
+                  </HBox>
+               </content>
+            </Tab>
+            <!-- ===================== USUARIOS ===================== -->
+            <Tab text="Usuarios">
+               <content>
+                  <HBox spacing="16.0">
+                     <children>
+                        <TableView fx:id="tvUsers" HBox.hgrow="ALWAYS">
+                          <columns>
+                            <TableColumn fx:id="colUserId" prefWidth="45.0" text="Id" />
+                            <TableColumn fx:id="colUserName" prefWidth="220.0" text="Nombre" />
+                            <TableColumn fx:id="colUserEmail" prefWidth="220.0" text="Correo" />
+                            <TableColumn fx:id="colUserRole" prefWidth="80.0" text="Rol" />
+                            <TableColumn fx:id="colUserActive" prefWidth="80.0" text="Cuenta" />
+                          </columns>
+                        </TableView>
+                        <VBox prefWidth="300.0" spacing="10.0" styleClass="card">
+                           <children>
+                              <Label styleClass="section-title" text="Usuario seleccionado" />
+                              <Label text="Rol" />
+                              <ComboBox fx:id="cbUserRole" maxWidth="1.7976931348623157E308" />
+                              <CheckBox fx:id="chkUserActive" text="Cuenta activa" />
+                              <HBox spacing="8.0">
+                                 <children>
+                                    <Button onAction="#handleSaveUser" styleClass="primary-button" text="Guardar" />
+                                    <Button onAction="#handleDeleteUser" styleClass="danger-button" text="Eliminar" />
+                                 </children>
+                              </HBox>
+                              <Label styleClass="muted" text="Las contraseñas no se pueden ver: solo se guarda su hash." wrapText="true" />
+                           </children>
+                           <padding>
+                              <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                           </padding>
+                        </VBox>
+                     </children>
+                     <padding>
+                        <Insets bottom="12.0" left="12.0" right="12.0" top="12.0" />
+                     </padding>
+                  </HBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+   <bottom>
+      <HBox styleClass="bottom-bar">
+         <children>
+            <Label fx:id="lblStatus" styleClass="muted" />
+         </children>
+         <padding>
+            <Insets bottom="8.0" left="16.0" right="16.0" top="8.0" />
+         </padding>
+      </HBox>
+   </bottom>
+</BorderPane>

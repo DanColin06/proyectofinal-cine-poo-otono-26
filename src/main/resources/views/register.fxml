@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" prefHeight="760.0" prefWidth="1180.0" spacing="16.0" styleClass="page" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinemex.controllers.RegisterController">
+   <children>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="top-bar">
+         <children>
+            <Button onAction="#handleBack" styleClass="nav-button" text="← Volver" />
+            <Label styleClass="top-title" text="cinemex  |  Regístrate en Cinemex Loop" />
+         </children>
+      </HBox>
+      <VBox maxWidth="560.0" spacing="12.0" styleClass="card">
+         <children>
+            <Label styleClass="form-title" text="Crea tu cuenta" />
+            <GridPane hgap="12.0" vgap="10.0">
+              <columnConstraints>
+                <ColumnConstraints minWidth="150.0" />
+                <ColumnConstraints hgrow="ALWAYS" minWidth="300.0" />
+              </columnConstraints>
+               <children>
+                  <Label text="Nombre(s)" />
+                  <TextField fx:id="tfFirstNames" GridPane.columnIndex="1" />
+                  <Label text="Apellidos" GridPane.rowIndex="1" />
+                  <TextField fx:id="tfLastNames" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                  <Label text="Correo electrónico" GridPane.rowIndex="2" />
+                  <TextField fx:id="tfEmail" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                  <Label text="Teléfono" GridPane.rowIndex="3" />
+                  <TextField fx:id="tfPhone" promptText="10 dígitos" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                  <Label text="Fecha de nacimiento" GridPane.rowIndex="4" />
+                  <DatePicker fx:id="dpBirthDate" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                  <Label text="Contraseña" GridPane.rowIndex="5" />
+                  <PasswordField fx:id="pfPassword" promptText="Mínimo 8 caracteres, letras y números" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                  <Label text="Repetir contraseña" GridPane.rowIndex="6" />
+                  <PasswordField fx:id="pfConfirm" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+               </children>
+            </GridPane>
+            <CheckBox fx:id="chkTerms" text="Acepto los términos y condiciones y el aviso de privacidad" wrapText="true" />
+            <Button fx:id="btnRegister" defaultButton="true" maxWidth="1.7976931348623157E308" onAction="#handleRegister" styleClass="primary-button" text="Registrarme" />
+            <Label fx:id="lblMessage" styleClass="error-text" wrapText="true" />
+         </children>
+         <padding>
+            <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+         </padding>
+      </VBox>
+   </children>
+</VBox>
