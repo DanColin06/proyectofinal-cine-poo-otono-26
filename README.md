@@ -235,6 +235,25 @@ No son entidades del dominio; separan responsabilidades (principio SRP visto en 
 - **Fuente del catálogo:** las secciones Populares, En cartelera, Próximamente y el detalle se piden a la **API del grupo**. Como esa API no tiene búsqueda ni géneros, esos dos endpoints se piden **directo a TMDB** con la llave personal. Si la API del grupo no responde, la app usa TMDB directo como respaldo, como permite el documento de requisitos.
 - **Diseño de la interfaz:** ícono original (`images/app-icon.png`) en lugar del logotipo de Cinemex, que es marca registrada.
 
+## Herramientas usadas
+
+| Herramienta | Para qué se usó |
+|---|---|
+| **VS Code** + Extension Pack for Java + Maven for Java | Escribir y ejecutar el código |
+| **Maven** | Dependencias (JavaFX, MySQL Connector, Gson) y ejecución con `mvn clean javafx:run` |
+| **Docker Desktop** | Contenedor `cinemex-mysql` con MySQL 8 (puerto 3308) |
+| **DBeaver** | Conexión a la base del contenedor para revisar tablas y datos |
+| **Gluon Scene Builder** | Editar visualmente las pantallas `.fxml` |
+| **Git y GitHub** | Control de versiones con commits a lo largo del desarrollo |
+
+### DBeaver conectado al contenedor de Docker
+![DBeaver](docs/capturas/dbeaver.png)
+
+### Pantalla de inicio de sesión abierta en Scene Builder
+![Scene Builder](docs/capturas/scene-builder.png)
+
+---
+
 ## Atribución
 
 <img src="src/main/resources/images/tmdb-logo.png" alt="TMDB" width="200"/>
