@@ -44,7 +44,8 @@ proyectofinal-cine-poo-otono-26/
 ├── config.example.properties     ← copiar como config.properties (BD y llaves)
 ├── database/
 │   ├── schema.sql                ← crea todas las tablas
-│   └── data.sql                  ← cines, salas, asientos, géneros y usuarios de prueba
+│   ├── data.sql                  ← 9 cines, salas, asientos, géneros y usuarios de prueba
+│   └── mas-cines.sql             ← agrega los cines 4 a 9 a una base que ya existía
 ├── scripts/
 │   ├── levantar-mysql.sh         ← macOS / Linux
 │   └── levantar-mysql.bat        ← Windows
