@@ -31,16 +31,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 
-/**
- * Panel del administrador con tres pestañas:
- *  - Películas: importar desde la API, sincronizar géneros, editar y eliminar (CRUD).
- *  - Funciones: crear, consultar, actualizar y eliminar funciones (CRUD).
- *  - Usuarios: consultar, cambiar rol, activar/desactivar y eliminar (CRUD).
- * Cada botón tiene su propio método (no se compara el texto del botón).
- */
 public class AdminController {
-
-    // ---------- Películas ----------
     @FXML private TableView<Movie> tvMovies;
     @FXML private TableColumn<Movie, Integer> colMovieId;
     @FXML private TableColumn<Movie, Integer> colMovieTmdb;
@@ -53,7 +44,6 @@ public class AdminController {
     @FXML private TextField tfMovieDuration;
     @FXML private TextArea taMovieSynopsis;
 
-    // ---------- Funciones ----------
     @FXML private TableView<Showtime> tvShowtimes;
     @FXML private TableColumn<Showtime, Integer> colShowId;
     @FXML private TableColumn<Showtime, String> colShowMovie;
@@ -71,7 +61,6 @@ public class AdminController {
     @FXML private ComboBox<String> cbShowLanguage;
     @FXML private ComboBox<String> cbShowFormat;
 
-    // ---------- Usuarios ----------
     @FXML private TableView<User> tvUsers;
     @FXML private TableColumn<User, Integer> colUserId;
     @FXML private TableColumn<User, String> colUserName;
@@ -114,10 +103,6 @@ public class AdminController {
         loadUsers();
     }
 
-    // =====================================================================
-    //  PELÍCULAS
-    // =====================================================================
-
     private void configureMovieTable() {
         colMovieId.setCellValueFactory(new PropertyValueFactory<>("idMovie"));
         colMovieTmdb.setCellValueFactory(new PropertyValueFactory<>("tmdbId"));
@@ -143,7 +128,6 @@ public class AdminController {
                 this::showError);
     }
 
-    /** CREATE: importa de la API usando el id de TMDB. */
     @FXML
     private void handleImportMovie() {
         int tmdbId;
@@ -163,7 +147,6 @@ public class AdminController {
                 this::showError);
     }
 
-    /** Descarga el catálogo de géneros de TMDB a MySQL. */
     @FXML
     private void handleSyncGenres() {
         lblStatus.setText("Sincronizando géneros...");
@@ -172,7 +155,6 @@ public class AdminController {
                 this::showError);
     }
 
-    /** UPDATE */
     @FXML
     private void handleUpdateMovie() {
         Movie movie = tvMovies.getSelectionModel().getSelectedItem();
@@ -209,7 +191,6 @@ public class AdminController {
                 this::showError);
     }
 
-    /** DELETE: la BD no deja borrar películas con funciones. */
     @FXML
     private void handleDeleteMovie() {
         Movie movie = tvMovies.getSelectionModel().getSelectedItem();
@@ -239,10 +220,6 @@ public class AdminController {
         taMovieSynopsis.clear();
     }
 
-    // =====================================================================
-    //  FUNCIONES
-    // =====================================================================
-
     private void configureShowtimeTable() {
         colShowId.setCellValueFactory(new PropertyValueFactory<>("idShowtime"));
         colShowMovie.setCellValueFactory(new PropertyValueFactory<>("movieTitle"));
@@ -271,7 +248,6 @@ public class AdminController {
                 this::showError);
     }
 
-    /** Pasa los datos de la función seleccionada al formulario. */
     private void fillShowtimeForm(Showtime s) {
         selectById(cbShowMovie, s.getMovie().getIdMovie());
         for (Cinema cinema : cbShowCinema.getItems()) {
@@ -300,7 +276,6 @@ public class AdminController {
         }
     }
 
-    /** Lee el formulario y crea un objeto Showtime, o devuelve null si hay errores. */
     private Showtime readShowtimeForm() {
         if (cbShowMovie.getValue() == null || cbShowRoom.getValue() == null || dpShowDate.getValue() == null
                 || cbShowLanguage.getValue() == null || cbShowFormat.getValue() == null) {
@@ -322,7 +297,6 @@ public class AdminController {
                 cbShowMovie.getValue(), cbShowRoom.getValue());
     }
 
-    /** CREATE */
     @FXML
     private void handleInsertShowtime() {
         Showtime showtime = readShowtimeForm();
@@ -337,7 +311,6 @@ public class AdminController {
                 this::showError);
     }
 
-    /** UPDATE */
     @FXML
     private void handleUpdateShowtime() {
         Showtime selected = tvShowtimes.getSelectionModel().getSelectedItem();
@@ -361,7 +334,6 @@ public class AdminController {
                 this::showError);
     }
 
-    /** DELETE: la BD no deja borrar funciones con boletos vendidos. */
     @FXML
     private void handleDeleteShowtime() {
         Showtime selected = tvShowtimes.getSelectionModel().getSelectedItem();
@@ -396,10 +368,6 @@ public class AdminController {
         cbShowFormat.setValue(null);
     }
 
-    // =====================================================================
-    //  USUARIOS
-    // =====================================================================
-
     private void configureUserTable() {
         colUserId.setCellValueFactory(new PropertyValueFactory<>("idUser"));
         colUserName.setCellValueFactory(new PropertyValueFactory<>("fullName"));
@@ -420,7 +388,6 @@ public class AdminController {
                 this::showError);
     }
 
-    /** UPDATE: rol y estado de la cuenta. */
     @FXML
     private void handleSaveUser() {
         User user = tvUsers.getSelectionModel().getSelectedItem();
@@ -445,7 +412,6 @@ public class AdminController {
                 this::showError);
     }
 
-    /** DELETE */
     @FXML
     private void handleDeleteUser() {
         User user = tvUsers.getSelectionModel().getSelectedItem();
@@ -475,8 +441,6 @@ public class AdminController {
         User current = AuthenticationService.getCurrentUser();
         return current != null && current.getIdUser() == user.getIdUser();
     }
-
-    // =====================================================================
 
     private void showError(Throwable error) {
         lblStatus.setText("");

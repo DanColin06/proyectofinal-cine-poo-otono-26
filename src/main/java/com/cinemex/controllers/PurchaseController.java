@@ -37,12 +37,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Proceso de compra (RF06 a RF11 y RF18 a RF21):
- * función → asientos → boletos → pago simulado → confirmación.
- */
 public class PurchaseController {
-
     @FXML private Label lblMovie;
     @FXML private TableView<Showtime> tvShowtimes;
     @FXML private TableColumn<Showtime, LocalDate> colDate;
@@ -71,7 +66,6 @@ public class PurchaseController {
     private Showtime selectedShowtime;
     private final List<Seat> selectedSeats = new ArrayList<>();
 
-    // Nombres en pantalla y su código interno (mismo orden)
     private static final List<String> METHOD_LABELS = List.of("Tarjeta bancaria", "PayPal", "MovieCard");
     private static final List<String> METHOD_CODES = List.of(Payment.CARD, Payment.PAYPAL, Payment.MOVIECARD);
 
@@ -105,7 +99,6 @@ public class PurchaseController {
         updateSummary();
     }
 
-    /** La ficha de la película llama a este método. */
     public void setMovie(Movie movie) {
         this.movie = movie;
         lblMovie.setText(movie.getTitle() + "  ·  " + movie.getRating()
@@ -121,7 +114,6 @@ public class PurchaseController {
                 error -> Alerts.error("No se cargaron las funciones", BackgroundTask.friendlyMessage(error)));
     }
 
-    /** Carga los asientos de la sala y cuáles ya están vendidos en esta función (RF08). */
     private void loadSeats(Showtime showtime) {
         selectedShowtime = showtime;
         selectedSeats.clear();
@@ -136,13 +128,8 @@ public class PurchaseController {
                 error -> Alerts.error("No se cargaron los asientos", BackgroundTask.friendlyMessage(error)));
     }
 
-    /** Columna donde va el pasillo (entre el asiento 6 y el 7). */
     private static final int AISLE_AFTER = 6;
 
-    /**
-     * Dibuja el mapa de la sala (RF09): cada asiento es un ToggleButton.
-     * Las letras de fila van a los dos lados y hay un pasillo al centro.
-     */
     private void drawSeatMap(Showtime showtime) {
         gpSeats.getChildren().clear();
         List<String> rows = new ArrayList<>();
@@ -153,7 +140,7 @@ public class PurchaseController {
             }
             maxNumber = Math.max(maxNumber, seat.getNumber());
         }
-        int rightColumn = maxNumber + 2;   // +1 por el pasillo, +1 por la letra de la derecha
+        int rightColumn = maxNumber + 2;
         for (int i = 0; i < rows.size(); i++) {
             gpSeats.add(rowLabel(rows.get(i)), 0, i);
             gpSeats.add(rowLabel(rows.get(i)), rightColumn, i);
@@ -198,7 +185,6 @@ public class PurchaseController {
         return label;
     }
 
-    /** Actualiza asientos elegidos y total (RF11). */
     private void updateSummary() {
         List<String> labels = new ArrayList<>();
         for (Seat seat : selectedSeats) {
@@ -216,17 +202,12 @@ public class PurchaseController {
         if (selectedSeats.isEmpty()) {
             lblMessage.setText("");
         } else if (tickets != selectedSeats.size()) {
-            lblMessage.setText("Tienes " + selectedSeats.size() + " asiento(s) y " + tickets + " boleto(s). Deben ser iguales.");   // RN06
+            lblMessage.setText("Tienes " + selectedSeats.size() + " asiento(s) y " + tickets + " boleto(s). Deben ser iguales.");
         } else {
             lblMessage.setText("");
         }
     }
 
-    /**
-     * Para que sea más fácil: al elegir o quitar un asiento, ajusta solo el
-     * número de boletos (primero Adulto). El usuario puede cambiar después
-     * cuántos son de Menor o de Mayor de 60.
-     */
     private void syncTicketsWithSeats() {
         int difference = selectedSeats.size() - totalTickets();
         if (difference > 0) {
@@ -273,14 +254,12 @@ public class PurchaseController {
             return;
         }
 
-        // Revisa el formato del dato de pago antes de intentar pagar (mensajes más claros)
         String formatError = checkPaymentData(methodIndex, tfPaymentData.getText());
         if (formatError != null) {
             Alerts.warning("Dato de pago", formatError);
             return;
         }
 
-        // Crea la compra con un boleto por asiento (RN06)
         Purchase purchase = new Purchase(AuthenticationService.getCurrentUser(), selectedShowtime);
         int index = 0;
         for (int i = 0; i < spAdult.getValue(); i++) {
@@ -305,7 +284,7 @@ public class PurchaseController {
                         Navigator.goTo("account.fxml", "Cinemex Loop - Mi cuenta");
                     } else {
                         Alerts.warning("Compra no realizada", result.getMessage());
-                        loadSeats(selectedShowtime);   // refresca por si alguien más compró
+                        loadSeats(selectedShowtime);
                     }
                 },
                 error -> {
@@ -315,7 +294,6 @@ public class PurchaseController {
                 });
     }
 
-    /** Devuelve qué está mal en el dato de pago, o null si el formato es correcto. */
     private String checkPaymentData(int methodIndex, String data) {
         String value = data == null ? "" : data.replace(" ", "").trim();
         if (value.isEmpty()) {
@@ -334,7 +312,6 @@ public class PurchaseController {
         return null;
     }
 
-    /** RF21: resumen con película, cine, función, asientos, boletos y total. */
     private String buildSummary(Purchase purchase) {
         StringBuilder text = new StringBuilder();
         text.append("Película: ").append(movie.getTitle()).append("\n");

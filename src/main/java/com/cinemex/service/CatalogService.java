@@ -13,19 +13,7 @@ import com.cinemex.util.AppConfig;
 import java.sql.SQLException;
 import java.util.List;
 
-/**
- * Punto único para consultar el catálogo. Los controladores no saben de
- * dónde vienen los datos (API del grupo, TMDB o MySQL): solo piden
- * películas y reciben objetos del modelo.
- *
- * Fuente de datos:
- *  - Si api.url tiene una dirección, se usa la API del grupo. Si esa API
- *    no responde y hay llave de TMDB, se usa TMDB directo (respaldo).
- *  - Si api.url está vacío, todo se pide directo a TMDB.
- */
 public class CatalogService {
-
-    /** Secciones de la cartelera. */
     public enum Section {
         POPULAR("Populares"),
         NOW_PLAYING("En cartelera"),
@@ -44,7 +32,6 @@ public class CatalogService {
         }
     }
 
-    /** Una consulta a una API que puede fallar (para no repetir el try/catch: DRY). */
     @FunctionalInterface
     private interface ApiCall<T> {
         T call() throws ApiException;
@@ -73,11 +60,6 @@ public class CatalogService {
         return tmdbClient.searchMovies(title, page);
     }
 
-    /**
-     * Filtro por género. En la sección "Funciones en Cinemex" filtra las
-     * películas de MySQL con el catálogo de géneros de la BD; en las demás
-     * secciones le pide a TMDB las películas de ese género.
-     */
     public Billboard byGenre(Section section, Genre genre, int page) throws ApiException, SQLException {
         if (section == Section.LOCAL) {
             return new Billboard(movieRepository.findByGenre(genre.getIdGenre()), 1, 1);
@@ -85,19 +67,17 @@ public class CatalogService {
         return tmdbClient.discoverByGenre(genre.getIdGenre(), page);
     }
 
-    /** Detalle completo desde la API. Si ya está importada, conserva su id local. */
     public Movie getDetail(int tmdbId) throws ApiException, SQLException {
         Movie local;
         try {
             local = movieRepository.findByTmdbId(tmdbId);
         } catch (SQLException e) {
-            local = null;   // sin MySQL se puede ver el detalle, pero no comprar
+            local = null;
         }
         Movie movie;
         try {
             movie = fetchDetail(tmdbId);
         } catch (ApiException e) {
-            // Si ninguna API responde pero la película ya está en MySQL, se usan esos datos
             if (local != null) {
                 return local;
             }
@@ -105,23 +85,20 @@ public class CatalogService {
         }
         if (local != null) {
             movie.setIdMovie(local.getIdMovie());
-            movie.setRating(local.getRating());   // el admin pudo corregir la clasificación
+            movie.setRating(local.getRating());
         }
         return movie;
     }
 
-    /** Géneros de la base de datos (para el filtro). */
     public List<Genre> getGenresFromDatabase() throws SQLException {
         return genreRepository.findAll();
     }
 
-    /** Descarga los géneros de TMDB y los guarda en MySQL. */
     public int syncGenres() throws ApiException, SQLException {
         List<Genre> genres = tmdbClient.getGenres();
         return genreRepository.saveAll(genres);
     }
 
-    /** Importa una película de la API a la cartelera local (admin). */
     public Movie importMovie(int tmdbId) throws ApiException, SQLException {
         Movie existing = movieRepository.findByTmdbId(tmdbId);
         if (existing != null) {
@@ -131,8 +108,6 @@ public class CatalogService {
         movieRepository.insert(movie);
         return movie;
     }
-
-    // ----- Elección de la fuente de datos -----
 
     private Movie fetchDetail(int tmdbId) throws ApiException {
         return fromBestSource(() -> apiClient.getMovieDetail(tmdbId), () -> tmdbClient.getMovieDetail(tmdbId));

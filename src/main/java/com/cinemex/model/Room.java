@@ -3,11 +3,7 @@ package com.cinemex.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Sala (UML Entrega 1). Pertenece a un cine y contiene asientos.
- */
 public class Room {
-
     private int idRoom;
     private int number;
     private Cinema cinema;
@@ -18,7 +14,6 @@ public class Room {
         this.number = number;
     }
 
-    /** UML: consultarAsientos(): List<Asiento> */
     public List<Seat> getSeats() {
         return seats;
     }

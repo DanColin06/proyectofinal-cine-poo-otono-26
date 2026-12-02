@@ -5,14 +5,7 @@ import javafx.concurrent.Task;
 import java.util.concurrent.Callable;
 import java.util.function.Consumer;
 
-/**
- * Ejecuta un trabajo lento (API o base de datos) en segundo plano con un
- * Task de JavaFX, para que la ventana NO se congele. Cuando termina,
- * onSuccess u onError se ejecutan de nuevo en el hilo de la interfaz,
- * donde sí se pueden modificar los controles.
- */
 public final class BackgroundTask {
-
     private BackgroundTask() {
     }
 
@@ -32,11 +25,10 @@ public final class BackgroundTask {
             onError.accept(error);
         });
         Thread thread = new Thread(task);
-        thread.setDaemon(true);   // se cierra junto con la app
+        thread.setDaemon(true);
         thread.start();
     }
 
-    /** Mensaje entendible para el usuario a partir de un error. */
     public static String friendlyMessage(Throwable error) {
         if (error == null) {
             return "Ocurrió un error desconocido.";

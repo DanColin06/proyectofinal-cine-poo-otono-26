@@ -11,11 +11,7 @@ import java.net.URL;
 
 import java.util.Optional;
 
-/**
- * Ventanas de mensaje reutilizables (DRY: no repetir el mismo código de Alert).
- */
 public final class Alerts {
-
     private Alerts() {
     }
 
@@ -49,7 +45,6 @@ public final class Alerts {
         alert.showAndWait();
     }
 
-    /** Aplica la hoja de estilos y el ícono de la app a la ventana de mensaje. */
     private static void decorate(Dialog<?> dialog) {
         URL css = Alerts.class.getResource("/css/styles.css");
         if (css != null) {

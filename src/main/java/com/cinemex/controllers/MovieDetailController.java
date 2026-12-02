@@ -14,12 +14,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Rectangle;
 
-/**
- * Ficha de la película (RF03): sinopsis, duración, géneros, póster y clasificación.
- * Usa el endpoint de detalle de la API (/3/movie/{movie_id}).
- */
 public class MovieDetailController {
-
     @FXML private ImageView ivPoster;
     @FXML private Label lblTitle;
     @FXML private Label lblRating;
@@ -47,7 +42,6 @@ public class MovieDetailController {
         btnImport.setManaged(false);
     }
 
-    /** La cartelera llama a este método para indicar qué película mostrar. */
     public void setMovie(int tmdbId) {
         progress.setVisible(true);
         lblStatus.setText("Cargando información...");
@@ -92,7 +86,6 @@ public class MovieDetailController {
         btnImport.setManaged(canImport);
     }
 
-    /** RN03: para comprar se necesita sesión. */
     @FXML
     private void handleBuy() {
         if (AuthenticationService.getCurrentUser() == null) {
@@ -107,7 +100,6 @@ public class MovieDetailController {
         }
     }
 
-    /** Admin: importa la película de la API a MySQL (guarda su tmdb_id). */
     @FXML
     private void handleImport() {
         btnImport.setDisable(true);

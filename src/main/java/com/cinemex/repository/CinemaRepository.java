@@ -13,13 +13,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Lectura de cines, salas y asientos (tablas cinemas, rooms y seats).
- * Estos datos vienen de data.sql (el alcance excluye un panel para crear cines).
- */
 public class CinemaRepository {
-
-    /** Devuelve los cines con sus salas (sin asientos, para que sea rápido). */
     public List<Cinema> findAllWithRooms() throws SQLException {
         String sql = "SELECT c.id_cinema, c.name, c.address, r.id_room, r.number "
                    + "FROM cinemas c LEFT JOIN rooms r ON r.id_cinema = c.id_cinema "
@@ -44,7 +38,6 @@ public class CinemaRepository {
         return new ArrayList<>(cinemas.values());
     }
 
-    /** Asientos de una sala, ordenados por fila y número. */
     public List<Seat> findSeatsByRoom(int idRoom) throws SQLException {
         List<Seat> seats = new ArrayList<>();
         String sql = "SELECT id_seat, seat_row, number, type FROM seats WHERE id_room = ? ORDER BY seat_row, number";

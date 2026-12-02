@@ -3,22 +3,15 @@ package com.cinemex.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Pelicula (UML Entrega 1).
- * Atributos del diseño: idMovie, title, synopsis, duration, rating.
- * Agregados en la Entrega 2 (ver README): tmdbId, posterUrl, releaseDate,
- * voteAverage y genres, porque el catálogo ahora viene de la API.
- */
 public class Movie {
-
-    private int idMovie;          // id en MySQL (0 si todavía no se importa)
-    private int tmdbId;           // id de TMDB (único en la base de datos)
+    private int idMovie;
+    private int tmdbId;
     private String title;
     private String synopsis;
-    private int duration;         // minutos
-    private String rating;        // clasificación: A, B, B15, C, NR...
+    private int duration;
+    private String rating;
     private String posterUrl;
-    private String releaseDate;   // formato yyyy-MM-dd
+    private String releaseDate;
     private double voteAverage;
     private List<String> genres = new ArrayList<>();
 
@@ -36,7 +29,6 @@ public class Movie {
         this.releaseDate = releaseDate;
     }
 
-    /** UML: consultarInformacion(): String */
     public String getInformation() {
         String durationText = duration > 0 ? duration + " min" : "Duración no disponible";
         String genresText = genres.isEmpty() ? "Sin géneros" : String.join(", ", genres);
@@ -47,7 +39,6 @@ public class Movie {
                 + (synopsis == null || synopsis.isBlank() ? "Sinopsis no disponible." : synopsis);
     }
 
-    /** Indica si la película ya está guardada en la cartelera local (MySQL). */
     public boolean isImported() {
         return idMovie > 0;
     }
@@ -84,7 +75,6 @@ public class Movie {
         this.genres = genres == null ? new ArrayList<>() : new ArrayList<>(genres);
     }
 
-    /** Texto que se muestra en los ComboBox. */
     @Override
     public String toString() {
         return title;

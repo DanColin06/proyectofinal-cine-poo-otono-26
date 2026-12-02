@@ -2,18 +2,13 @@ package com.cinemex.model;
 
 import java.time.LocalDate;
 
-/**
- * Usuario (UML Entrega 1). Representa los datos de la persona.
- * Las credenciales están en Account (relación 1 a 1).
- */
 public class User {
-
     private int idUser;
     private String firstNames;
     private String lastNames;
     private String phone;
     private LocalDate birthDate;
-    private Role role = Role.CUSTOMER;   // agregado en la Entrega 2
+    private Role role = Role.CUSTOMER;
     private Account account;
 
     public User() {
@@ -26,7 +21,6 @@ public class User {
         this.birthDate = birthDate;
     }
 
-    /** UML: consultarDatos(): String */
     public String getData() {
         return "Nombre: " + getFullName() + "\n"
                 + "Correo: " + getEmail() + "\n"
@@ -67,8 +61,6 @@ public class User {
 
     public Account getAccount() { return account; }
     public void setAccount(Account account) { this.account = account; }
-
-    // ----- Getters de apoyo para la tabla de usuarios del admin -----
 
     public String getRoleText() {
         return isAdmin() ? "Admin" : "Cliente";

@@ -15,6 +15,7 @@
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -33,7 +34,6 @@
    <center>
       <TabPane tabClosingPolicy="UNAVAILABLE">
          <tabs>
-            <!-- ===================== PELÍCULAS ===================== -->
             <Tab text="Películas">
                <content>
                   <HBox spacing="16.0">
@@ -85,7 +85,6 @@
                   </HBox>
                </content>
             </Tab>
-            <!-- ===================== FUNCIONES ===================== -->
             <Tab text="Funciones">
                <content>
                   <HBox spacing="16.0">
@@ -102,10 +101,14 @@
                             <TableColumn fx:id="colShowFormat" prefWidth="60.0" text="Formato" />
                           </columns>
                         </TableView>
-                        <VBox prefWidth="340.0" spacing="8.0" styleClass="card">
+                        <VBox minWidth="380.0" prefWidth="380.0" spacing="8.0" styleClass="card">
                            <children>
                               <Label styleClass="section-title" text="Datos de la función" />
                               <GridPane hgap="8.0" vgap="8.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints minWidth="70.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" />
+                                 </columnConstraints>
                                  <children>
                                     <Label text="Película" />
                                     <ComboBox fx:id="cbShowMovie" maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" />
@@ -125,10 +128,10 @@
                               </GridPane>
                               <HBox spacing="8.0">
                                  <children>
-                                    <Button onAction="#handleInsertShowtime" styleClass="primary-button" text="Insertar" />
-                                    <Button onAction="#handleUpdateShowtime" text="Actualizar" />
-                                    <Button onAction="#handleDeleteShowtime" styleClass="danger-button" text="Eliminar" />
-                                    <Button onAction="#handleClearShowtime" text="Limpiar" />
+                                    <Button minWidth="-Infinity" onAction="#handleInsertShowtime" styleClass="primary-button" text="Insertar" />
+                                    <Button minWidth="-Infinity" onAction="#handleUpdateShowtime" text="Actualizar" />
+                                    <Button minWidth="-Infinity" onAction="#handleDeleteShowtime" styleClass="danger-button" text="Eliminar" />
+                                    <Button minWidth="-Infinity" onAction="#handleClearShowtime" text="Limpiar" />
                                  </children>
                               </HBox>
                            </children>
@@ -143,7 +146,6 @@
                   </HBox>
                </content>
             </Tab>
-            <!-- ===================== USUARIOS ===================== -->
             <Tab text="Usuarios">
                <content>
                   <HBox spacing="16.0">

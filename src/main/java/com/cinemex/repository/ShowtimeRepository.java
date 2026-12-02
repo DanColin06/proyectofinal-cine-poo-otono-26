@@ -17,11 +17,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * CRUD de funciones (tabla showtimes).
- */
 public class ShowtimeRepository {
-
     private static final String SELECT_SHOWTIME =
             "SELECT s.id_showtime, s.show_date, s.show_time, s.language, s.format, "
           + "m.id_movie, m.tmdb_id, m.title, m.duration, m.rating, m.poster_url, "
@@ -31,7 +27,6 @@ public class ShowtimeRepository {
           + "JOIN rooms r ON r.id_room = s.id_room "
           + "JOIN cinemas c ON c.id_cinema = r.id_cinema ";
 
-    /** READ: todas las funciones (pantalla del admin). */
     public List<Showtime> findAll() throws SQLException {
         String sql = SELECT_SHOWTIME + "ORDER BY s.show_date DESC, s.show_time";
         List<Showtime> list = new ArrayList<>();
@@ -45,7 +40,6 @@ public class ShowtimeRepository {
         return list;
     }
 
-    /** READ (RF06): funciones de una película de hoy en adelante. */
     public List<Showtime> findUpcomingByMovie(int idMovie) throws SQLException {
         String sql = SELECT_SHOWTIME
                 + "WHERE s.id_movie = ? AND s.show_date >= CURDATE() "
@@ -63,7 +57,6 @@ public class ShowtimeRepository {
         return list;
     }
 
-    /** Ids de asientos con boleto en una función (para saber cuáles están ocupados). */
     public Set<Integer> findOccupiedSeatIds(int idShowtime) throws SQLException {
         Set<Integer> ids = new HashSet<>();
         String sql = "SELECT id_seat FROM tickets WHERE id_showtime = ?";
@@ -79,7 +72,6 @@ public class ShowtimeRepository {
         return ids;
     }
 
-    /** CREATE */
     public int insert(Showtime showtime) throws SQLException {
         String sql = "INSERT INTO showtimes (id_movie, id_room, show_date, show_time, language, format) VALUES (?,?,?,?,?,?)";
         try (Connection conn = DBConnection.getConnection();
@@ -94,7 +86,6 @@ public class ShowtimeRepository {
         }
     }
 
-    /** UPDATE */
     public void update(Showtime showtime) throws SQLException {
         String sql = "UPDATE showtimes SET id_movie = ?, id_room = ?, show_date = ?, show_time = ?, language = ?, format = ? "
                    + "WHERE id_showtime = ?";
@@ -106,7 +97,6 @@ public class ShowtimeRepository {
         }
     }
 
-    /** DELETE: falla si ya hay boletos vendidos (FK con RESTRICT). */
     public void delete(int idShowtime) throws SQLException {
         String sql = "DELETE FROM showtimes WHERE id_showtime = ?";
         try (Connection conn = DBConnection.getConnection();

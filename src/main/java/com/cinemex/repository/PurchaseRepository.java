@@ -22,17 +22,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Guarda y consulta compras con sus boletos y su pago
- * (tablas purchases, tickets y payments). RN09.
- */
 public class PurchaseRepository {
-
-    /**
-     * CREATE: guarda la compra, sus boletos y el pago en UNA transacción.
-     * Si otro usuario compró uno de los asientos un segundo antes, la llave
-     * única (id_showtime, id_seat) lo impide y se hace rollback (RN05).
-     */
     public int save(Purchase purchase) throws SQLException {
         try (Connection conn = DBConnection.getConnection()) {
             conn.setAutoCommit(false);
@@ -80,7 +70,7 @@ public class PurchaseRepository {
                 return idPurchase;
             } catch (SQLException e) {
                 conn.rollback();
-                // SQLState 23000 = violación de una restricción (la llave única de asiento por función)
+
                 if (e instanceof SQLIntegrityConstraintViolationException
                         || e.getCause() instanceof SQLIntegrityConstraintViolationException
                         || "23000".equals(e.getSQLState())) {
@@ -91,7 +81,6 @@ public class PurchaseRepository {
         }
     }
 
-    /** READ: historial de compras de un usuario (o de todos si user es null). */
     public List<Purchase> findByUser(User user) throws SQLException {
         String sql = "SELECT p.id_purchase, p.purchase_date, p.total, p.status, "
                    + "s.id_showtime, s.show_date, s.show_time, s.language, s.format, "
@@ -138,7 +127,6 @@ public class PurchaseRepository {
         return new ArrayList<>(purchases.values());
     }
 
-    /** DELETE: cancela una compra; sus boletos y pago se borran en cascada y los asientos se liberan. */
     public void delete(int idPurchase) throws SQLException {
         String sql = "DELETE FROM purchases WHERE id_purchase = ?";
         try (Connection conn = DBConnection.getConnection();

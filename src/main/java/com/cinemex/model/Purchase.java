@@ -6,12 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Compra (UML Entrega 1).
- * Se asocia con una sola función y contiene uno o varios boletos (RN06).
- */
 public class Purchase {
-
     public static final String PENDING = "PENDING";
     public static final String CONFIRMED = "CONFIRMED";
     public static final String REJECTED = "REJECTED";
@@ -25,7 +20,6 @@ public class Purchase {
     private List<Ticket> tickets = new ArrayList<>();
     private Payment payment;
 
-    /** UML: Compra(usuario, funcion) */
     public Purchase(User user, Showtime showtime) {
         this.user = user;
         this.showtime = showtime;
@@ -33,10 +27,6 @@ public class Purchase {
         this.status = PENDING;
     }
 
-    /**
-     * UML: agregarBoleto(boleto): void.
-     * RN06: cada boleto debe tener un asiento diferente.
-     */
     public void addTicket(Ticket ticket) {
         for (Ticket t : tickets) {
             if (t.getSeat().getIdSeat() == ticket.getSeat().getIdSeat()) {
@@ -46,10 +36,6 @@ public class Purchase {
         tickets.add(ticket);
     }
 
-    /**
-     * UML: calcularTotal(): double. RN07.
-     * Polimorfismo: cada boleto sabe su propio precio.
-     */
     public double calculateTotal() {
         double sum = 0;
         for (Ticket ticket : tickets) {
@@ -59,7 +45,6 @@ public class Purchase {
         return total;
     }
 
-    /** RN06: al menos un boleto y sin asientos repetidos. */
     public boolean isValid() {
         if (tickets.isEmpty()) {
             return false;
@@ -73,7 +58,6 @@ public class Purchase {
         return true;
     }
 
-    /** UML: confirmar(): void. RN08: solo con pago aprobado. */
     public void confirm() {
         if (payment == null || !Payment.APPROVED.equals(payment.getStatus())) {
             throw new IllegalStateException("La compra solo se confirma con un pago aprobado.");
@@ -81,12 +65,10 @@ public class Purchase {
         status = CONFIRMED;
     }
 
-    /** UML: rechazar(): void */
     public void reject() {
         status = REJECTED;
     }
 
-    /** Lista de asientos de la compra, por ejemplo "C5, C6". */
     public String getSeatsText() {
         List<String> labels = new ArrayList<>();
         for (Ticket t : tickets) {
@@ -125,8 +107,6 @@ public class Purchase {
 
     public Payment getPayment() { return payment; }
     public void setPayment(Payment payment) { this.payment = payment; }
-
-    // ----- Getters de apoyo para el historial (TableView) -----
 
     public String getMovieTitle() {
         return showtime == null ? "" : showtime.getMovieTitle();

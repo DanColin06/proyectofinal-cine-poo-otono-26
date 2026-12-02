@@ -10,11 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
-/**
- * Pantalla de inicio de sesión (Cinemex Loop). RF13, RF14, RF15.
- */
 public class LoginController {
-
     @FXML private TextField tfEmail;
     @FXML private PasswordField pfPassword;
     @FXML private Button btnLogin;
@@ -33,7 +29,6 @@ public class LoginController {
         btnLogin.setDisable(true);
         lblMessage.setText("Validando...");
 
-        // La consulta a MySQL se hace en segundo plano para no congelar la ventana
         BackgroundTask.run(
                 () -> authService.login(email, password),
                 success -> {
@@ -41,7 +36,6 @@ public class LoginController {
                     if (success) {
                         Navigator.goTo("billboard.fxml", "Cinemex - Cartelera");
                     } else {
-                        // RF15: credenciales incorrectas
                         lblMessage.setText("Correo o contraseña incorrectos, o la cuenta está desactivada.");
                         pfPassword.clear();
                     }
@@ -58,7 +52,6 @@ public class LoginController {
         Navigator.goTo("register.fxml", "Cinemex Loop - Registro");
     }
 
-    /** Los visitantes pueden ver la cartelera sin iniciar sesión (RN03). */
     @FXML
     private void handleGuest() {
         authService.logout();

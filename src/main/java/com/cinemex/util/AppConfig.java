@@ -7,13 +7,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Properties;
 
-/**
- * Lee el archivo config.properties de la raíz del proyecto.
- * Ahí están la contraseña de MySQL y la llave de TMDB, para no escribirlas
- * en el código ni subirlas a GitHub (config.properties está en .gitignore).
- */
 public final class AppConfig {
-
     private static final String FILE_NAME = "config.properties";
     private static Properties properties;
 

@@ -20,12 +20,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.time.LocalDate;
 
-/**
- * Mi cuenta (RF16, RF17): consultar y editar datos, cambiar contraseña,
- * ver el historial de compras, cancelar una compra y eliminar la cuenta.
- */
 public class AccountController {
-
     @FXML private Label lblEmail;
     @FXML private Label lblRole;
     @FXML private TextField tfFirstNames;
@@ -52,7 +47,6 @@ public class AccountController {
     private void initialize() {
         user = AuthenticationService.getCurrentUser();
         if (user == null) {
-            // Sin sesión no hay cuenta que mostrar (el botón "Mi cuenta" solo aparece con sesión)
             return;
         }
         colFolio.setCellValueFactory(new PropertyValueFactory<>("idPurchase"));
@@ -83,7 +77,6 @@ public class AccountController {
                 error -> Alerts.error("No se cargó el historial", BackgroundTask.friendlyMessage(error)));
     }
 
-    /** UPDATE de datos personales. */
     @FXML
     private void handleSaveData() {
         if (tfFirstNames.getText().isBlank() || tfLastNames.getText().isBlank()) {
@@ -131,7 +124,6 @@ public class AccountController {
                 error -> Alerts.error("Contraseña", BackgroundTask.friendlyMessage(error)));
     }
 
-    /** DELETE de una compra: solo si la función todavía no ocurre. Libera los asientos. */
     @FXML
     private void handleCancelPurchase() {
         Purchase purchase = tvPurchases.getSelectionModel().getSelectedItem();
@@ -159,7 +151,6 @@ public class AccountController {
                 error -> Alerts.error("No se pudo cancelar", BackgroundTask.friendlyMessage(error)));
     }
 
-    /** DELETE de la cuenta (con sus compras). */
     @FXML
     private void handleDeleteAccount() {
         if (!Alerts.confirm("Eliminar cuenta", "¿Seguro que quieres eliminar tu cuenta? "
@@ -179,7 +170,6 @@ public class AccountController {
                 error -> Alerts.error("No se pudo eliminar", BackgroundTask.friendlyMessage(error)));
     }
 
-    /** RF17 / RN10 */
     @FXML
     private void handleLogout() {
         authService.logout();

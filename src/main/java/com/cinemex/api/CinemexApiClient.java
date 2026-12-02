@@ -10,23 +10,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Cliente de la API de películas que hicieron mis compañeros
- * (repositorio choni1985/cinemecz). Esa API consulta TMDB por nosotros.
- *
- *   GET {api.url}/populares?page=N          -> /3/movie/popular
- *   GET {api.url}/cartelera?page=N          -> /3/movie/now_playing (region=MX)
- *   GET {api.url}/proximos-estrenos?page=N  -> /3/movie/upcoming    (region=MX)
- *   GET {api.url}/{id}                      -> /3/movie/{movie_id}
- *
- * El JSON NO llega a las vistas: aquí se convierte en objetos Movie/Billboard.
- */
 public class CinemexApiClient {
-
     private static final String SERVICE = "la API de películas";
     private final Gson gson = new Gson();
-
-    // ----- Clases que tienen la misma forma que el JSON de la API (solo para Gson) -----
 
     private static class MoviePageJson {
         int pagina;
@@ -46,8 +32,6 @@ public class CinemexApiClient {
         double calificacion;
     }
 
-    // ----- Endpoints -----
-
     public Billboard getPopular(int page) throws ApiException {
         return getPage("/populares", page);
     }
@@ -60,7 +44,6 @@ public class CinemexApiClient {
         return getPage("/proximos-estrenos", page);
     }
 
-    /** Detalle: sinopsis, duración, géneros, póster y clasificación. */
     public Movie getMovieDetail(int tmdbId) throws ApiException {
         String json = HttpHelper.get(baseUrl() + "/" + tmdbId, Collections.emptyMap(), SERVICE);
         try {
@@ -85,7 +68,7 @@ public class CinemexApiClient {
                 }
             }
             int current = pageJson == null ? 1 : pageJson.pagina;
-            int total = pageJson == null ? 1 : Math.min(pageJson.totalPaginas, 500); // TMDB permite máximo 500
+            int total = pageJson == null ? 1 : Math.min(pageJson.totalPaginas, 500);
             return new Billboard(movies, current, total);
         } catch (JsonSyntaxException e) {
             throw new ApiException("La respuesta de " + SERVICE + " no tiene el formato esperado.", e);

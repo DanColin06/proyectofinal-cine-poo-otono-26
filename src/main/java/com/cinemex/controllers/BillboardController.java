@@ -31,15 +31,7 @@ import javafx.util.Duration;
 
 import java.util.concurrent.Callable;
 
-/**
- * Pantalla principal: cartelera (RF01, RF02, RF03).
- * Secciones: Populares, En cartelera, Próximamente (API) y
- * Funciones en Cinemex (películas de MySQL con funciones).
- * Incluye búsqueda por título, filtro por género y paginación.
- */
 public class BillboardController {
-
-    /** Qué se está mostrando: una sección, una búsqueda o un género. */
     private enum Mode { SECTION, SEARCH, GENRE }
 
     @FXML private ComboBox<Section> cbSection;
@@ -62,7 +54,6 @@ public class BillboardController {
     private int currentPage = 1;
     private Billboard currentBillboard;
 
-    /** Se ejecuta automáticamente después de cargar el FXML. */
     @FXML
     private void initialize() {
         User user = AuthenticationService.getCurrentUser();
@@ -93,7 +84,6 @@ public class BillboardController {
         loadMovies();
     }
 
-    /** Carga el catálogo de géneros desde MySQL para el filtro. */
     private void loadGenres() {
         BackgroundTask.run(
                 catalogService::getGenresFromDatabase,
@@ -147,7 +137,6 @@ public class BillboardController {
         }
     }
 
-    /** Pide las películas en segundo plano según el modo actual. */
     private void loadMovies() {
         Section section = cbSection.getValue();
         String searchText = tfSearch.getText();
@@ -201,7 +190,6 @@ public class BillboardController {
         }
     }
 
-    /** Mensaje amable cuando no hay nada que mostrar. */
     private VBox createEmptyState(String title, String message) {
         Label lblTitle = new Label(title);
         lblTitle.getStyleClass().add("empty-title");
@@ -215,18 +203,16 @@ public class BillboardController {
         return box;
     }
 
-    /** Tarjeta con póster, calificación y título. Al hacer clic abre el detalle. */
     private VBox createMovieCard(Movie movie) {
         StackPane posterBox = new StackPane();
         posterBox.getStyleClass().add("poster-box");
         posterBox.setPrefSize(170, 255);
         posterBox.setMaxSize(170, 255);
         if (movie.getPosterUrl() != null && !movie.getPosterUrl().isBlank()) {
-            // El último "true" carga la imagen en segundo plano
             ImageView poster = new ImageView(new Image(movie.getPosterUrl(), 170, 255, false, true, true));
             poster.setFitWidth(170);
             poster.setFitHeight(255);
-            // Esquinas redondeadas arriba
+
             Rectangle clip = new Rectangle(170, 255);
             clip.setArcWidth(28);
             clip.setArcHeight(28);
@@ -238,7 +224,6 @@ public class BillboardController {
             posterBox.getChildren().add(noPoster);
         }
 
-        // Calificación de TMDB en la esquina
         if (movie.getVoteAverage() > 0) {
             Label rating = new Label(String.format("★ %.1f", movie.getVoteAverage()));
             rating.getStyleClass().add("rating-badge");
@@ -246,7 +231,7 @@ public class BillboardController {
             StackPane.setMargin(rating, new Insets(8));
             posterBox.getChildren().add(rating);
         }
-        // Etiqueta si ya está en la cartelera de Cinemex
+
         if (movie.isImported()) {
             Label local = new Label("En Cinemex");
             local.getStyleClass().add("local-badge");
@@ -271,7 +256,7 @@ public class BillboardController {
         card.setMaxWidth(170);
         card.getStyleClass().add("movie-card");
         card.setOnMouseClicked(event -> openDetail(movie));
-        // Pequeña animación al pasar el mouse
+
         card.setOnMouseEntered(event -> animate(card, 1.04));
         card.setOnMouseExited(event -> animate(card, 1.0));
         Tooltip.install(card, new Tooltip("Ver información de " + movie.getTitle()));
@@ -316,7 +301,6 @@ public class BillboardController {
         Navigator.goTo("about.fxml", "Cinemex - Acerca de");
     }
 
-    /** Iniciar sesión (visitante) o cerrar sesión (RN10). */
     @FXML
     private void handleSession() {
         new AuthenticationService().logout();

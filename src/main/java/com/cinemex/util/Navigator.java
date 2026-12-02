@@ -8,13 +8,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.net.URL;
 
-/**
- * Cambia de pantalla dentro de la misma ventana.
- * Carga el FXML desde /views (src/main/resources/views) y devuelve su
- * controlador para poder pasarle datos (por ejemplo, la película elegida).
- */
 public final class Navigator {
-
     private static Stage stage;
     private static Scene scene;
 

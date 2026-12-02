@@ -13,17 +13,12 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * CRUD de usuarios y cuentas (tablas users y accounts).
- */
 public class UserRepository {
-
     private static final String SELECT_USER =
             "SELECT u.id_user, u.first_names, u.last_names, u.phone, u.birth_date, u.role, "
           + "a.id_account, a.email, a.password_hash, a.salt, a.active "
           + "FROM users u JOIN accounts a ON a.id_user = u.id_user ";
 
-    /** CREATE: guarda el usuario y su cuenta en una sola transacción. */
     public int insert(User user, Account account) throws SQLException {
         try (Connection conn = DBConnection.getConnection()) {
             conn.setAutoCommit(false);
@@ -62,7 +57,6 @@ public class UserRepository {
         }
     }
 
-    /** READ: busca por correo (para iniciar sesión). */
     public User findByEmail(String email) throws SQLException {
         String sql = SELECT_USER + "WHERE a.email = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -74,7 +68,6 @@ public class UserRepository {
         }
     }
 
-    /** RN01: el correo no debe existir antes de registrar. */
     public boolean emailExists(String email) throws SQLException {
         String sql = "SELECT COUNT(*) FROM accounts WHERE email = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -86,7 +79,6 @@ public class UserRepository {
         }
     }
 
-    /** READ: todos los usuarios (pantalla de administrador). */
     public List<User> findAll() throws SQLException {
         List<User> users = new ArrayList<>();
         String sql = SELECT_USER + "ORDER BY u.id_user";
@@ -100,7 +92,6 @@ public class UserRepository {
         return users;
     }
 
-    /** UPDATE: datos personales. */
     public void update(User user) throws SQLException {
         String sql = "UPDATE users SET first_names = ?, last_names = ?, phone = ?, birth_date = ? WHERE id_user = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -114,7 +105,6 @@ public class UserRepository {
         }
     }
 
-    /** UPDATE: nueva contraseña (hash + salt). */
     public void updatePassword(User user) throws SQLException {
         String sql = "UPDATE accounts SET password_hash = ?, salt = ? WHERE id_user = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -126,7 +116,6 @@ public class UserRepository {
         }
     }
 
-    /** UPDATE (admin): activar o desactivar una cuenta y cambiar el rol. */
     public void updateStatusAndRole(int idUser, boolean active, Role role) throws SQLException {
         try (Connection conn = DBConnection.getConnection()) {
             conn.setAutoCommit(false);
@@ -146,7 +135,6 @@ public class UserRepository {
         }
     }
 
-    /** DELETE: borra el usuario (su cuenta, compras y boletos se borran en cascada). */
     public void delete(int idUser) throws SQLException {
         String sql = "DELETE FROM users WHERE id_user = ?";
         try (Connection conn = DBConnection.getConnection();

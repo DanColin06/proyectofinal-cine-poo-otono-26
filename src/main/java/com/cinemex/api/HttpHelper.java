@@ -12,12 +12,7 @@ import java.nio.channels.UnresolvedAddressException;
 import java.time.Duration;
 import java.util.Map;
 
-/**
- * Hace peticiones GET con java.net.http.HttpClient y traduce los errores
- * a mensajes claros para el usuario. Lo usan los dos clientes de API.
- */
 class HttpHelper {
-
     private static final HttpClient CLIENT = HttpClient.newBuilder()
             .connectTimeout(Duration.ofSeconds(8))
             .build();
@@ -25,7 +20,6 @@ class HttpHelper {
     private HttpHelper() {
     }
 
-    /** Devuelve el cuerpo de la respuesta (JSON) si el código HTTP es 200. */
     static String get(String url, Map<String, String> headers, String serviceName) throws ApiException {
         HttpRequest.Builder builder = HttpRequest.newBuilder()
                 .uri(URI.create(url))

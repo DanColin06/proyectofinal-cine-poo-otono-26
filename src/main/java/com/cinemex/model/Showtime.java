@@ -7,21 +7,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-/**
- * Funcion (UML Entrega 1).
- * RN04: cada función corresponde a una película, una sala y un horario.
- */
 public class Showtime {
-
     private int idShowtime;
     private LocalDate date;
     private LocalTime time;
     private String language;
-    private String format;          // 2D, 3D, IMAX, 4DX
+    private String format;
     private Movie movie;
     private Room room;
 
-    /** Ids de los asientos que ya tienen boleto confirmado en esta función. */
     private Set<Integer> occupiedSeatIds = new HashSet<>();
 
     public Showtime() {
@@ -36,7 +30,6 @@ public class Showtime {
         this.room = room;
     }
 
-    /** UML: consultarAsientosDisponibles(): List<Asiento> */
     public List<Seat> getAvailableSeats() {
         List<Seat> available = new ArrayList<>();
         if (room == null) {
@@ -50,7 +43,6 @@ public class Showtime {
         return available;
     }
 
-    /** UML: validarDisponibilidad(asientos): boolean. RN05. */
     public boolean validateAvailability(List<Seat> seats) {
         if (seats == null || seats.isEmpty()) {
             return false;
@@ -92,8 +84,6 @@ public class Showtime {
     public void setOccupiedSeatIds(Set<Integer> occupiedSeatIds) {
         this.occupiedSeatIds = occupiedSeatIds == null ? new HashSet<>() : occupiedSeatIds;
     }
-
-    // ----- Getters de apoyo para las columnas de las tablas (TableView) -----
 
     public String getMovieTitle() {
         return movie == null ? "" : movie.getTitle();

@@ -12,12 +12,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-/**
- * CRUD de películas de la cartelera local (tabla movies).
- * TMDB es el catálogo; esta tabla es la cartelera del cine.
- */
 public class MovieRepository {
-
     private static final String SELECT_MOVIE =
             "SELECT m.id_movie, m.tmdb_id, m.title, m.synopsis, m.duration, m.rating, m.poster_url, m.release_date, "
           + "GROUP_CONCAT(g.name ORDER BY g.name SEPARATOR ',') AS genre_names "
@@ -27,12 +22,10 @@ public class MovieRepository {
 
     private static final String GROUP_BY = " GROUP BY m.id_movie ";
 
-    /** READ: todas las películas importadas. */
     public List<Movie> findAll() throws SQLException {
         return query(SELECT_MOVIE + GROUP_BY + "ORDER BY m.title");
     }
 
-    /** READ: películas que tienen funciones de hoy en adelante ("Cartelera Cinemex"). */
     public List<Movie> findWithUpcomingShowtimes() throws SQLException {
         String sql = SELECT_MOVIE
                 + "WHERE m.id_movie IN (SELECT id_movie FROM showtimes WHERE show_date >= CURDATE())"
@@ -40,7 +33,6 @@ public class MovieRepository {
         return query(sql);
     }
 
-    /** READ: películas locales de un género (filtro por género con el catálogo de la BD). */
     public List<Movie> findByGenre(int idGenre) throws SQLException {
         String sql = SELECT_MOVIE
                 + "WHERE m.id_movie IN (SELECT id_movie FROM movie_genres WHERE id_genre = ?)"
@@ -58,7 +50,6 @@ public class MovieRepository {
         return movies;
     }
 
-    /** READ: busca por id de TMDB (para saber si ya se importó). */
     public Movie findByTmdbId(int tmdbId) throws SQLException {
         String sql = SELECT_MOVIE + "WHERE m.tmdb_id = ?" + GROUP_BY;
         try (Connection conn = DBConnection.getConnection();
@@ -70,10 +61,6 @@ public class MovieRepository {
         }
     }
 
-    /**
-     * CREATE: importa una película de la API a MySQL junto con sus géneros.
-     * El tmdb_id es UNIQUE, así que no se puede guardar dos veces.
-     */
     public int insert(Movie movie) throws SQLException {
         if (findByTmdbId(movie.getTmdbId()) != null) {
             throw new SQLException("La película \"" + movie.getTitle() + "\" ya está en la cartelera.");
@@ -98,7 +85,7 @@ public class MovieRepository {
                         idMovie = keys.getInt(1);
                     }
                 }
-                // Relaciona los géneros por nombre con el catálogo de la tabla genres
+
                 String sqlGenre = "INSERT IGNORE INTO movie_genres (id_movie, id_genre) "
                                 + "SELECT ?, id_genre FROM genres WHERE name = ?";
                 try (PreparedStatement ps = conn.prepareStatement(sqlGenre)) {
@@ -119,7 +106,6 @@ public class MovieRepository {
         }
     }
 
-    /** UPDATE: el admin puede corregir título, clasificación, duración y sinopsis. */
     public void update(Movie movie) throws SQLException {
         String sql = "UPDATE movies SET title = ?, rating = ?, duration = ?, synopsis = ? WHERE id_movie = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -133,7 +119,6 @@ public class MovieRepository {
         }
     }
 
-    /** DELETE: falla si la película tiene funciones (FK con RESTRICT). */
     public void delete(int idMovie) throws SQLException {
         String sql = "DELETE FROM movies WHERE id_movie = ?";
         try (Connection conn = DBConnection.getConnection();
@@ -177,7 +162,7 @@ public class MovieRepository {
         try {
             return text == null || text.isBlank() ? null : Date.valueOf(text);
         } catch (IllegalArgumentException e) {
-            return null;   // fecha con formato inesperado: se guarda vacía
+            return null;
         }
     }
 }

@@ -3,11 +3,7 @@ package com.cinemex.model;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Cine (UML Entrega 1). Un cine contiene varias salas.
- */
 public class Cinema {
-
     private int idCinema;
     private String name;
     private String address;
@@ -19,7 +15,6 @@ public class Cinema {
         this.address = address;
     }
 
-    /** UML: consultarSalas(): List<Sala> */
     public List<Room> getRooms() {
         return rooms;
     }

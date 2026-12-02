@@ -33,7 +33,6 @@
          <content>
             <HBox spacing="18.0">
                <children>
-                  <!-- Paso 1 y 2: función y asientos -->
                   <VBox spacing="10.0" HBox.hgrow="ALWAYS">
                      <children>
                         <Label styleClass="section-title" text="1. Selecciona la función" />
@@ -88,7 +87,6 @@
                         </VBox>
                      </children>
                   </VBox>
-                  <!-- Paso 3 y 4: boletos y pago -->
                   <VBox prefWidth="340.0" spacing="10.0" styleClass="card">
                      <children>
                         <Label styleClass="section-title" text="3. Selecciona tus boletos" />

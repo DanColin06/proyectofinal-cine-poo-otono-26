@@ -19,7 +19,6 @@
    <top>
       <VBox>
          <children>
-            <!-- Menú superior -->
             <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="top-bar">
                <children>
                   <ImageView fitHeight="32.0" fitWidth="32.0" preserveRatio="true"><image><Image url="@../images/app-icon.png" /></image></ImageView>
@@ -33,7 +32,6 @@
                   <Button fx:id="btnSession" onAction="#handleSession" styleClass="nav-button" text="Cerrar sesión" />
                </children>
             </HBox>
-            <!-- Filtros -->
             <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="filter-bar">
                <children>
                   <Label minWidth="-Infinity" text="Sección:" />

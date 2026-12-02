@@ -13,7 +13,6 @@
 
 <HBox prefHeight="760.0" prefWidth="1180.0" styleClass="login-root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cinemex.controllers.LoginController">
    <children>
-      <!-- Lado izquierdo: marca -->
       <VBox alignment="CENTER" prefWidth="520.0" spacing="14.0" styleClass="brand-panel" HBox.hgrow="ALWAYS">
          <children>
             <ImageView fitHeight="110.0" fitWidth="110.0" preserveRatio="true">
@@ -26,7 +25,6 @@
             <Label styleClass="brand-note" text="Proyecto final de Programación Orientada a Objetos" wrapText="true" />
          </children>
       </VBox>
-      <!-- Lado derecho: formulario -->
       <VBox alignment="CENTER" prefWidth="560.0" spacing="14.0" styleClass="form-panel">
          <children>
             <Label styleClass="form-title" text="Inicia sesión" />

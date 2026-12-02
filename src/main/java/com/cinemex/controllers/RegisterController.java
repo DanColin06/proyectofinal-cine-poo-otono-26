@@ -17,13 +17,7 @@ import javafx.scene.control.TextField;
 
 import java.time.LocalDate;
 
-/**
- * Registro de usuarios en Cinemex Loop (RF12, RN01).
- * Todos los registros nuevos son CLIENTES; el admin viene de data.sql
- * o lo asigna otro admin desde su panel.
- */
 public class RegisterController {
-
     @FXML private TextField tfFirstNames;
     @FXML private TextField tfLastNames;
     @FXML private TextField tfEmail;
@@ -57,7 +51,7 @@ public class RegisterController {
                         Alerts.info("Registro exitoso", "Tu cuenta se creó correctamente. Ahora inicia sesión.");
                         Navigator.goTo("login.fxml", "Cinemex - Iniciar sesión");
                     } else {
-                        lblMessage.setText("Ya existe una cuenta con ese correo.");   // RN01
+                        lblMessage.setText("Ya existe una cuenta con ese correo.");
                     }
                 },
                 err -> {
@@ -66,7 +60,6 @@ public class RegisterController {
                 });
     }
 
-    /** Devuelve el primer error encontrado o null si todo está bien. */
     private String validate() {
         if (tfFirstNames.getText().isBlank() || tfLastNames.getText().isBlank()) {
             return "Escribe tu nombre y tus apellidos.";

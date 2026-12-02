@@ -9,11 +9,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Catálogo de géneros en la base de datos (tabla genres).
- */
 public class GenreRepository {
-
     public List<Genre> findAll() throws SQLException {
         List<Genre> genres = new ArrayList<>();
         String sql = "SELECT id_genre, name FROM genres ORDER BY name";
@@ -27,7 +23,6 @@ public class GenreRepository {
         return genres;
     }
 
-    /** Inserta o actualiza los géneros que vienen de la API (/genre/movie/list). */
     public int saveAll(List<Genre> genres) throws SQLException {
         String sql = "INSERT INTO genres (id_genre, name) VALUES (?, ?) "
                    + "ON DUPLICATE KEY UPDATE name = VALUES(name)";

@@ -32,7 +32,6 @@
    <center>
       <HBox spacing="18.0">
          <children>
-            <!-- Datos de la cuenta -->
             <VBox prefWidth="360.0" spacing="10.0" styleClass="card">
                <children>
                   <Label styleClass="section-title" text="Mis datos" />
@@ -62,7 +61,6 @@
                   <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
                </padding>
             </VBox>
-            <!-- Historial de compras -->
             <VBox spacing="10.0" HBox.hgrow="ALWAYS">
                <children>
                   <Label styleClass="section-title" text="Historial de compras" />

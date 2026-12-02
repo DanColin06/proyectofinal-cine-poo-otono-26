@@ -14,29 +14,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Cliente directo de The Movie Database (TMDB). Implementa los seis
- * endpoints que pide la Entrega 2:
- *
- *   GET /3/movie/popular                 -> sección "Populares"
- *   GET /3/movie/now_playing (region=MX) -> sección "En cartelera"
- *   GET /3/movie/upcoming    (region=MX) -> sección "Próximamente"
- *   GET /3/search/movie                  -> barra de búsqueda
- *   GET /3/movie/{movie_id}              -> ficha de la película
- *   GET /3/genre/movie/list              -> catálogo de géneros
- *
- * Además usa /3/discover/movie para el filtro por género.
- * La llave se lee de config.properties (tmdb.token o tmdb.apikey).
- */
 public class TmdbClient {
-
     private static final String BASE_URL = "https://api.themoviedb.org/3";
     private static final String IMAGE_BASE = "https://image.tmdb.org/t/p/w500";
     private static final String SERVICE = "TMDB";
 
     private final Gson gson = new Gson();
-
-    // ----- Clases con la forma del JSON de TMDB (solo para Gson) -----
 
     private static class PageJson {
         int page;
@@ -62,7 +45,7 @@ public class TmdbClient {
         double vote_average;
         Integer runtime;
         List<GenreJson> genres;
-        ReleaseDatesJson release_dates;   // viene con append_to_response=release_dates
+        ReleaseDatesJson release_dates;
     }
 
     private static class ReleaseDatesJson {
@@ -87,12 +70,9 @@ public class TmdbClient {
         String name;
     }
 
-    /** Indica si hay una llave de TMDB en config.properties. */
     public static boolean isConfigured() {
         return !AppConfig.get("tmdb.token").isEmpty() || !AppConfig.get("tmdb.apikey").isEmpty();
     }
-
-    // ----- Endpoints -----
 
     public Billboard getPopular(int page) throws ApiException {
         return getPage("/movie/popular?page=" + Math.max(1, page));
@@ -122,7 +102,6 @@ public class TmdbClient {
         return getPage("/discover/movie?with_genres=" + genreId + "&sort_by=popularity.desc&region=MX&page=" + Math.max(1, page));
     }
 
-    /** Detalle: sinopsis, duración, géneros, póster y clasificación (MX, o US si no hay). */
     public Movie getMovieDetail(int tmdbId) throws ApiException {
         String json = get("/movie/" + tmdbId + "?append_to_response=release_dates");
         try {
@@ -163,9 +142,6 @@ public class TmdbClient {
         }
     }
 
-    // ----- Métodos de apoyo -----
-
-    /** Busca la clasificación de México; si no hay, la de Estados Unidos; si no, "NR". */
     private String findRating(ReleaseDatesJson releaseDates) {
         if (releaseDates == null || releaseDates.results == null) {
             return "NR";
@@ -198,14 +174,13 @@ public class TmdbClient {
                 }
             }
             int page = pageJson == null ? 1 : pageJson.page;
-            int total = pageJson == null ? 1 : Math.min(pageJson.total_pages, 500); // TMDB permite máximo 500
+            int total = pageJson == null ? 1 : Math.min(pageJson.total_pages, 500);
             return new Billboard(movies, page, total);
         } catch (JsonSyntaxException e) {
             throw new ApiException("La respuesta de TMDB no tiene el formato esperado.", e);
         }
     }
 
-    /** Agrega idioma español y la autenticación (token Bearer o api_key). */
     private String get(String pathAndQuery) throws ApiException {
         String token = AppConfig.get("tmdb.token");
         String apiKey = AppConfig.get("tmdb.apikey");

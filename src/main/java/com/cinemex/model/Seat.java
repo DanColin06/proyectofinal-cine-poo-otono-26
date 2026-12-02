@@ -1,15 +1,10 @@
 package com.cinemex.model;
 
-/**
- * Asiento (UML Entrega 1). Se identifica por fila y número dentro de una sala.
- * Su disponibilidad NO se guarda aquí: depende de la función (RN05).
- */
 public class Seat {
-
     private int idSeat;
     private String row;
     private int number;
-    private String type;   // STANDARD o ACCESSIBLE
+    private String type;
 
     public Seat(int idSeat, String row, int number, String type) {
         this.idSeat = idSeat;
@@ -18,7 +13,6 @@ public class Seat {
         this.type = type;
     }
 
-    /** Ejemplo: "C7". */
     public String getLabel() {
         return row + number;
     }
