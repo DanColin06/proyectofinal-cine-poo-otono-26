@@ -1,6 +1,8 @@
 -- =====================================================================
 --  Cinemex POO - Datos de prueba
---  Cines, salas, asientos, géneros y usuarios (un admin y un cliente).
+--  9 cines (CDMX, Edo. de México, Guadalajara, Monterrey y Puebla), 2 salas por
+--  cine, asientos, géneros y usuarios (un admin y un cliente).
+--  Los cines son datos de prueba para el proyecto académico.
 --  Las películas NO se capturan a mano: el administrador las importa
 --  desde la API dentro de la aplicación.
 -- =====================================================================
@@ -39,14 +41,26 @@ INSERT INTO genres (id_genre, name) VALUES
 --  Cinemas y Rooms
 -- ---------------------------------------------------------------------
 INSERT INTO cinemas (id_cinema, name, address) VALUES
-  (1, 'Cinemex Santa Fe',    'Av. Vasco de Quiroga 3800, Santa Fe, CDMX'),
-  (2, 'Cinemex Antara',      'Av. Ejército Nacional 843, Polanco, CDMX'),
-  (3, 'Cinemex Universidad', 'Av. Universidad 1000, Coyoacán, CDMX');
+  (1, 'Cinemex Santa Fe',      'Santa Fe, Cuajimalpa, CDMX'),
+  (2, 'Cinemex Antara',        'Polanco, Miguel Hidalgo, CDMX'),
+  (3, 'Cinemex Universidad',   'Coyoacán, CDMX'),
+  (4, 'Cinemex Reforma',       'Paseo de la Reforma, Cuauhtémoc, CDMX'),
+  (5, 'Cinemex Insurgentes',   'Av. Insurgentes Sur, Benito Juárez, CDMX'),
+  (6, 'Cinemex Satélite',      'Ciudad Satélite, Naucalpan, Edo. de México'),
+  (7, 'Cinemex Guadalajara',   'Zapopan, Jalisco'),
+  (8, 'Cinemex Monterrey',     'San Pedro Garza García, Nuevo León'),
+  (9, 'Cinemex Puebla',        'Angelópolis, Puebla');
 
 INSERT INTO rooms (id_room, id_cinema, number) VALUES
   (1, 1, 1), (2, 1, 2),
   (3, 2, 1), (4, 2, 2),
-  (5, 3, 1), (6, 3, 2);
+  (5, 3, 1), (6, 3, 2),
+  (7, 4, 1), (8, 4, 2),
+  (9, 5, 1), (10, 5, 2),
+  (11, 6, 1), (12, 6, 2),
+  (13, 7, 1), (14, 7, 2),
+  (15, 8, 1), (16, 8, 2),
+  (17, 9, 1), (18, 9, 2);
 
 -- ---------------------------------------------------------------------
 --  Seats: 8 filas (A-H) x 12 asientos por sala = 96 por sala.
